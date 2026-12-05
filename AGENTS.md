@@ -1,0 +1,5 @@
+# Continuidade do Toolkit Digital Estratég.IA Pública
+
+Cada versão com alteração de código acompanha documentação integral em português. Atualize o manual publicado em `public/download/Documentacao.md`, crie sua fotografia de versão em `docs/versoes/` e registre histórico, decisões, fontes metodológicas, requisitos funcionais e não funcionais, backlog, testes e limitações. Não substitua a fotografia de uma versão já publicada. Atualize o número da versão de produto no pacote. Ao publicar, sincronize o código com o repositório do Sites e com a cópia no GitHub quando disponível.
+
+Revise as mudanças contra os materiais originais. Preserve o Modelo Operativo em dois canvases independentes. Identidades de registros e contratos de persistência existentes devem continuar funcionando. Mantenha o acesso livre em memória, o consentimento explícito, os vínculos por ID e as verificações locais. A aplicação não deve chamar IA generativa. Gere a página estática local, rode os testes, empacote a distribuição em `public/download/codigo.zip` e faça o build final depois de atualizar o manual.

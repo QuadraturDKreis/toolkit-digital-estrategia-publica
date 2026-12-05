@@ -1,0 +1,81 @@
+.access-dialog {
+  --ep-surface: #fff;
+  --ep-text: #282134;
+  --ep-muted: #5b5265;
+  --ep-line: #d8d1de;
+  --ep-violet: #613396;
+  --ep-strong: #592889;
+  --ep-tint: #f5effb;
+  --ep-action-text: #fff;
+  position: fixed;
+  inset: 0;
+  width: min(36.5rem, calc(100vw - 2rem));
+  max-height: min(90dvh, 54rem);
+  max-width: 100%;
+  margin: auto;
+  box-sizing: border-box;
+  border: 1px solid var(--ep-line);
+  border-radius: 1.125rem;
+  padding: 0;
+  background: var(--ep-surface);
+  color: var(--ep-text);
+  font: inherit;
+  line-height: 1.5;
+  box-shadow: 0 1.5rem 5rem rgb(25 12 38 / 25%);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.access-dialog::backdrop { background: rgb(25 15 38 / 65%); }
+:is([data-theme="dark"], [data-mode="dark"], .dark) .access-dialog {
+  --ep-surface: #241d30;
+  --ep-text: #f9f5fd;
+  --ep-muted: #d3c7de;
+  --ep-line: #554861;
+  --ep-violet: #ddbcff;
+  --ep-strong: #dcb8ff;
+  --ep-tint: #35283f;
+  --ep-action-text: #271535;
+}
+.access-dialog [hidden] { display: none !important; }
+.ep-dialog-inner { padding: clamp(1.1rem, 4vw, 2rem); }
+.ep-dialog-header { display: flex; align-items: start; justify-content: space-between; gap: 1rem; margin: 0 0 1.15rem; }
+.access-dialog h2, .access-dialog h3 { color: var(--ep-text); line-height: 1.2; letter-spacing: -.025em; }
+.access-dialog h2 { margin: .15rem 0 0; font-size: clamp(1.5rem, 3vw, 1.9rem); }
+.access-dialog h3 { margin: 0 0 .4rem; font-size: 1.06rem; }
+.access-dialog p { margin: .6rem 0; color: var(--ep-text); font-size: 1rem; }
+.access-dialog a { color: var(--ep-violet); text-decoration: underline; text-underline-offset: .15em; overflow-wrap: anywhere; }
+.access-dialog button, .access-dialog summary, .access-dialog label { cursor: pointer; }
+.access-dialog button { font: inherit; line-height: 1.2; }
+.access-dialog :focus-visible { outline: 3px solid var(--ep-violet); outline-offset: 3px; }
+.access-dialog h2:focus, .access-dialog h3:focus { outline: none; }
+.access-dialog .ep-close { display:grid; place-items:center; flex: 0 0 2.25rem; height: 2.25rem; border: 1px solid var(--ep-line); border-radius: 50%; color: var(--ep-text); background: transparent; font-size: 1.5rem; font-weight: 400; padding: 0 0 .12rem; }
+.ep-access-options { display: grid; gap: .55rem; min-width: 0; border: 0; margin: 0; padding: 0; }
+.ep-access-options legend { font-size: 1rem; font-weight: 650; margin-bottom: .65rem; color: var(--ep-text); }
+.ep-mode { display: flex; gap: .75rem; align-items: start; border: 1px solid var(--ep-line); border-radius: .75rem; padding: .75rem .9rem; }
+.ep-mode:has(input:checked) { background: var(--ep-tint); border-color: var(--ep-violet); }
+.ep-mode strong, .ep-mode small { display: block; }
+.ep-mode strong { color: var(--ep-text); }
+.ep-mode small { font-size: .875rem; line-height: 1.45; color: var(--ep-muted); margin-top: .12rem; }
+.ep-mode input, .ep-ack input { width: 1.125rem; height: 1.125rem; flex: 0 0 1.125rem; margin: .17rem 0 0; accent-color: var(--ep-strong); }
+.ep-data-summary { font-size: .9375rem; margin: 1rem 0 .55rem; color: var(--ep-muted); }
+.ep-access-form > p { font-size: .9375rem; }
+.ep-policy { margin: .8rem 0; }
+.access-dialog details.ep-policy { border-block: 1px solid var(--ep-line); padding: .8rem 0; }
+.ep-policy summary { color: var(--ep-violet); font-weight: 650; font-size: .95rem; }
+.ep-notice-section + .ep-notice-section { margin-top: 1.1rem; }
+.ep-notice-section p { font-size: .9375rem; }
+.ep-policy[open] > .ep-notice-section:first-of-type { margin-top: 1rem; }
+.ep-notice-section .ep-notice-date { color: var(--ep-muted); font-size: .8125rem; margin-top: 1rem; }
+.ep-offline-links, .ep-source-links { margin: .7rem 0; padding-inline-start: 1.3rem; }
+.ep-offline-links li, .ep-source-links li { margin: .4rem 0; }
+.ep-ack { display: flex; align-items: start; gap: .65rem; font-size: .9375rem; }
+.ep-dialog-footer { display: flex; justify-content: end; flex-wrap: wrap; gap: .65rem; margin-top: 1.25rem; }
+.ep-dialog-footer .ep-primary, .ep-dialog-footer .ep-neutral { min-height: 2.75rem; padding: .65rem 1rem; border-radius: .65rem; font-weight: 650; font-size: .9375rem; }
+.ep-dialog-footer .ep-primary { border: 1px solid transparent; background: var(--ep-strong); color: var(--ep-action-text); }
+.ep-dialog-footer .ep-neutral { border: 1px solid var(--ep-line); background: transparent; color: var(--ep-text); }
+.ep-dialog-footer .ep-primary:disabled { cursor: default; opacity: .5; }
+@media (max-width: 420px) {
+  .access-dialog { width: calc(100vw - 1rem); max-height: 94dvh; }
+  .ep-dialog-footer { justify-content: stretch; }
+  .ep-dialog-footer button { flex: 1 1 max-content; }
+}
