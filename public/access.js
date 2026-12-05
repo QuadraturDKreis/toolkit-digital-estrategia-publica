@@ -1,3 +1,5 @@
+import {repositoryLink} from './shared.js';
+
 const toolkitForm = 'https://form.typeform.com/to/ff8xbp1p';
 const noticeDate = '5 de dezembro de 2026';
 const offlineLinks = `
@@ -5,6 +7,7 @@ const offlineLinks = `
     <li><a href="/material/canvases.pdf" download>Baixar os canvas em PDF</a></li>
     <li><a href="${toolkitForm}" target="_blank" rel="noopener noreferrer">Obter o kit completo pelo formulário</a></li>
     <li><a href="/download/codigo.zip" download>Baixar o código da ferramenta (ZIP)</a></li>
+    <li>${repositoryLink}</li>
   </ul>`;
 
 const notice = `

@@ -1,10 +1,10 @@
 # Toolkit Digital Estratég.IA Pública
 
-**Versão digital 1.0.0 · 5 de dezembro de 2026**
+**Versão digital 1.0.1 · 5 de dezembro de 2026**
 
 Caixa de ferramentas para construção de Estratégia de Inteligência Artificial para Organizações Públicas. Este documento permite manter, testar e continuar o projeto com acesso ao código e aos materiais. O roteiro serve tanto para uma pessoa explorando possibilidades quanto para uma equipe consolidando decisões de uma oficina.
 
-[Aplicação no GPT Sites](https://toolkit-estrategia-publica.conexinovapub.chatgpt.site/) · [Distribuição com o código e os materiais](https://toolkit-estrategia-publica.conexinovapub.chatgpt.site/download/codigo.zip) · [Formulário da coleção original](https://form.typeform.com/to/ff8xbp1p)
+[Aplicação no GPT Sites](https://toolkit-estrategia-publica.conexinovapub.chatgpt.site/) · [Distribuição com o código e os materiais](https://toolkit-estrategia-publica.conexinovapub.chatgpt.site/download/codigo.zip) · [Repositório oficial no GitHub](https://github.com/QuadraturDKreis/toolkit-digital-estrategia-publica) · [Formulário da coleção original](https://form.typeform.com/to/ff8xbp1p)
 
 ## Como utilizar
 
@@ -120,6 +120,8 @@ Na edição 1.0 foram exercitados a passagem de 0 a 100%, a renovação de nomes
 
 ## Histórico, decisões e backlog
 
+**1.0.1 · acesso ao código.** O rodapé e a tela de alternativas após a recusa do aviso mostram o repositório oficial ao lado do download do ZIP. A publicação de cada versão inclui a sincronização do código e da documentação na branch `main` do GitHub e a conferência dos arquivos no commit remoto.
+
 **1.0.0 · primeira edição digital.** Nove etapas navegáveis, divisão explícita do Modelo Operativo, guias específicos, prompts originais e adaptações identificadas, fichas repetíveis, transposição por ID, estados de progresso, relatório de pendências, exportação editável e prompt de auditoria. Inclui consentimento prévio, modos temporário e persistente, múltiplas estratégias por conta, tema claro/escuro, código distribuível e documentação integral. A UX reaproveita padrões do Oficina Pública e dos simuladores de OKRs da Rede para escolha de acesso, links de pendências e rascunho de trabalho.
 
 | Prioridade de acompanhamento | Item | Critério de verificação |
@@ -132,4 +134,4 @@ Na edição 1.0 foram exercitados a passagem de 0 a 100%, a renovação de nomes
 
 ### Continuidade entre conversas
 
-Abra a última documentação e o pacote da mesma versão. Leia a tabela de vínculos antes de editar os descritores. Para alterar uma relação, ajuste a regra, um exemplo de regressão e a renderização de referência no documento exportado. Preserve a compatibilidade com as fichas anteriores. A cada versão com alteração de código, acrescente a fotografia completa em Markdown ao histórico, atualize a versão para download, registre os testes, regenere o ZIP e publique os mesmos fontes no Site e no espelho GitHub disponível.
+Abra a última documentação e o pacote da mesma versão. Leia a tabela de vínculos antes de editar os descritores. Para alterar uma relação, ajuste a regra, um exemplo de regressão e a renderização de referência no documento exportado. Preserve a compatibilidade com as fichas anteriores. A cada versão com alteração de código, acrescente a fotografia completa em Markdown ao histórico, atualize a versão para download, registre os testes, regenere o ZIP e publique os mesmos fontes no Site e no repositório oficial do GitHub. Confira o conteúdo no commit remoto antes de anunciar a conclusão da versão.

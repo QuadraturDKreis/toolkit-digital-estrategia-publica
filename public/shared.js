@@ -1,3 +1,4 @@
+export const repositoryLink = '<a href="https://github.com/QuadraturDKreis/toolkit-digital-estrategia-publica" target="_blank" rel="noopener noreferrer">Ver repositório no GitHub</a>';
 export const groups = ['Direção estratégica','Implementação','Governança e riscos'];
 export const cards = [
  ['Propósito e visão','Defina por que adotar IA e que futuro a organização quer construir.','Compass'],

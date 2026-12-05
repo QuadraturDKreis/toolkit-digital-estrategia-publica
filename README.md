@@ -34,6 +34,8 @@ O formulário da Rede dá acesso ao conjunto de materiais para facilitação. [A
 
 ## Código, manutenção e publicação
 
+O [repositório oficial](https://github.com/QuadraturDKreis/toolkit-digital-estrategia-publica) reúne o código e a documentação de cada versão publicada. Consulte o [histórico de versões](docs/versoes/) para acompanhar as mudanças.
+
 O diretório `public/` contém a aplicação de navegador, os materiais e as bibliotecas utilizadas. `app/` e `worker/` contêm a página hospedada e as rotas de sessão e de estratégias. `db/` e `drizzle/` definem o controle de acesso, a persistência e as migrações do banco D1. O ZIP contém as fontes do projeto. Cada instalação hospedada precisa de sua própria identidade do Sites.
 
 Para trabalhar na aplicação hospedada, use Node.js na versão indicada em `package.json`. Instale as dependências travadas pelo projeto com `npm ci`, gere a página de entrada e a cópia local com `node scripts/create-shell.mjs` e compile com `npm run build`. A configuração de exemplo em `.openai/hosting.json` declara o vínculo `DB`. Ao publicar pelo ChatGPT Sites, associe o projeto a um Site seu e aplique as migrações na sua instância. A autenticação real é fornecida pelo Sites. O servidor HTTP estático não cria contas nem bancos.
