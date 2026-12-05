@@ -1,6 +1,6 @@
 # Toolkit Digital Estratég.IA Pública
 
-**Versão digital 1.0.1 · 5 de dezembro de 2026**
+**Versão digital 1.0.2 · 5 de dezembro de 2026**
 
 Caixa de ferramentas para construção de Estratégia de Inteligência Artificial para Organizações Públicas. Este documento permite manter, testar e continuar o projeto com acesso ao código e aos materiais. O roteiro serve tanto para uma pessoa explorando possibilidades quanto para uma equipe consolidando decisões de uma oficina.
 
@@ -119,6 +119,8 @@ npm run build
 Na edição 1.0 foram exercitados a passagem de 0 a 100%, a renovação de nomes na origem, a exclusão com vínculo, vários OKRs no mesmo projeto, meta sem baseline, baseline zero, ficha de risco vinculada e matriz parametrizada. Foram verificados isolamento entre titulares, conflito de revisão, exclusão individual e aceite. Os nove editores e as opções de guia/prompt foram verificados. No navegador, uma sessão livre com conteúdo fictício exibiu a declaração composta, atualizou o progresso, abriu a prévia e iniciou downloads reais de PDF e DOCX. Exportações com múltiplas fichas, texto longo e acentos foram abertas e verificadas, inclusive em LibreOffice. A migração local criou a tabela e o índice. Login interativo de um participante externo real e homologação com um órgão público ficam para teste em contexto de uso.
 
 ## Histórico, decisões e backlog
+
+**1.0.2 · símbolo da Rede na página inicial.** A abertura apresenta o símbolo oficial branco da Rede Conexão Inovação Pública sobre o fundo roxo, com dimensionamento responsivo. A edição local inclui a mesma alteração.
 
 **1.0.1 · acesso ao código.** O rodapé e a tela de alternativas após a recusa do aviso mostram o repositório oficial ao lado do download do ZIP. A publicação de cada versão inclui a sincronização do código e da documentação na branch `main` do GitHub e a conferência dos arquivos no commit remoto.
 
