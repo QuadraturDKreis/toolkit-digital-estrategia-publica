@@ -32,6 +32,10 @@ A versão publicada no ChatGPT Sites oferece autenticação e banco de dados par
 
 O formulário da Rede dá acesso ao conjunto de materiais para facilitação. [Acessar o formulário](https://form.typeform.com/to/ff8xbp1p)
 
+## Revisão de segurança e proteção de dados
+
+Consulte os controles implementados, os resultados dos testes e os limites da verificação no [relatório da versão 1.0.4](docs/Revisao_Seguranca_Privacidade_1.0.4.md).
+
 ## Código, manutenção e publicação
 
 O [repositório oficial](https://github.com/QuadraturDKreis/toolkit-digital-estrategia-publica) reúne o código e a documentação de cada versão publicada. Consulte o [histórico de versões](docs/versoes/) para acompanhar as mudanças.

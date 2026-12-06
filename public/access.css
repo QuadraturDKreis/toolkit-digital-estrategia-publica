@@ -79,3 +79,6 @@
   .ep-dialog-footer { justify-content: stretch; }
   .ep-dialog-footer button { flex: 1 1 max-content; }
 }
+
+.account-shield::backdrop { background: #201532; opacity: 1; }
+.account-shield { border: 0; border-radius: .75rem; padding: 1.5rem; }

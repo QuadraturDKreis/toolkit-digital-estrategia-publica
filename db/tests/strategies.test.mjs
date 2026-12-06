@@ -8,7 +8,7 @@ import {
 } from "../strategies.ts";
 
 const migration = readFileSync(new URL("../../drizzle/0000_estrategias.sql", import.meta.url), "utf8");
-const input = { title: "Estratégia de exemplo", data: { texto: "ação" }, consentVersion: "2026-12-05" };
+const input = { title: "Estratégia de exemplo", data: { texto: "ação" }, consentVersion: "2026-12-06" };
 
 test("titularidade, repetição da criação, conflito de gravação e exclusão", async () => {
   const sql = new DatabaseSync(":memory:");

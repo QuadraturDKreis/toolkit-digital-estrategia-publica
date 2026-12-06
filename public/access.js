@@ -1,7 +1,7 @@
 import {repositoryLink} from './shared.js';
 
 const toolkitForm = 'https://form.typeform.com/to/ff8xbp1p';
-const noticeDate = '5 de dezembro de 2026';
+const noticeDate = '6 de dezembro de 2026';
 const offlineLinks = `
   <ul class="ep-offline-links">
     <li><a href="/material/canvases.pdf" download>Baixar os canvas em PDF</a></li>
@@ -17,9 +17,9 @@ const notice = `
   </section>
   <section class="ep-notice-section">
     <h3>Acesso com conta</h3>
-    <p>O ChatGPT autentica sua conta e fornece ao Site um identificador de usuário. A autenticação também pode informar e-mail e nome de exibição. No acesso do ChatGPT, você pode usar “Continuar com Google” conforme o método disponível para a sua conta.</p>
-    <p>O identificador associa suas estratégias ao seu acesso. O banco D1 desta aplicação registra o identificador de usuário, o identificador e o título da estratégia, o conteúdo dos canvas e seus vínculos, a revisão, a data da última alteração e a versão e o momento do aceite. O e-mail e o nome de exibição não são copiados para esse banco. Os registros ficam na infraestrutura do ChatGPT Sites operada pela OpenAI e seus prestadores. O país de armazenamento desta instância não foi confirmado. Pode haver tratamento fora do Brasil.</p>
-    <p>As estratégias ficam disponíveis para você voltar e editar. O proprietário e editores autorizados do Site podem inspecionar o banco para administrá-lo. Você pode exportar e excluir suas estratégias individualmente. A exclusão retira do banco a estratégia e o registro de ciência associado. Para questões sobre retenção, direitos de titulares ou retirada da sua autorização, escreva para <a href="mailto:rede@conexaoinovacaopublica.org">rede@conexaoinovacaopublica.org</a>.</p>
+    <p>O ChatGPT autentica sua conta e fornece ao Site um identificador de usuário. O toolkit usa apenas o identificador fornecido pela autenticação. O navegador recebe um código derivado, específico deste site, para detectar trocas de conta. A aba guarda esse código, a versão do aviso e o identificador da estratégia aberta até o encerramento da sessão da aba. No acesso do ChatGPT, você pode usar “Continuar com Google” conforme o método disponível para a sua conta.</p>
+    <p>O identificador associa suas estratégias ao seu acesso. O banco D1 desta aplicação registra o identificador de usuário, o identificador e o título da estratégia, o conteúdo dos canvas e seus vínculos, a revisão, a data da última alteração e a versão e o momento do aceite. O toolkit não lê seu nome nem seu e-mail. Para controlar o volume de gravações, o banco mantém o identificador da conta, o minuto e uma contagem de até 120 tentativas válidas de criação ou salvamento por minuto. A próxima gravação em um minuto posterior limpa os contadores vencidos, inclusive de outras contas. Cada conta pode manter até 50 estratégias. As estratégias anteriores continuam acessíveis mesmo se a conta já exceder esse limite. Os registros ficam na infraestrutura do ChatGPT Sites operada pela OpenAI e seus prestadores. O país de armazenamento desta instância não foi confirmado. Pode haver tratamento fora do Brasil.</p>
+    <p>As estratégias ficam disponíveis para você voltar e editar. O proprietário e editores autorizados do Site podem inspecionar o banco para administrá-lo. Você pode exportar e excluir suas estratégias individualmente. A exclusão retira do banco ativo a estratégia e o registro de ciência associado. Arquivos exportados continuam nos dispositivos em que foram salvos. A Rede não verificou o prazo de eliminação de eventuais cópias de segurança do provedor. Para questões sobre retenção, direitos de titulares ou retirada da sua autorização, escreva para <a href="mailto:rede@conexaoinovacaopublica.org">rede@conexaoinovacaopublica.org</a>.</p>
   </section>
   <section class="ep-notice-section">
     <h3>Operação da hospedagem e uso por IA</h3>
@@ -44,8 +44,12 @@ const notice = `
     <p class="ep-notice-date">Aviso de ${noticeDate}.</p>
   </section>`;
 
+function localLocationNotice() {
+  if (['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) return 'Seu navegador lê os arquivos do servidor local deste dispositivo.';
+  return 'Você abriu a edição estática em um servidor remoto. Esse servidor recebe os acessos aos arquivos e pode registrar dados técnicos de conexão.';
+}
 const localNotice = `
-  <section class="ep-notice-section"><h3>Preenchimento no seu dispositivo</h3><p>Ao executar a cópia baixada pelo servidor local, seu navegador lê os arquivos desse servidor. O texto que você digita permanece na memória da aba. Recarregar ou fechar a página descarta o rascunho. Salve o PDF ou o DOCX em uma pasta do seu dispositivo antes de sair.</p></section>
+  <section class="ep-notice-section"><h3>Preenchimento no seu dispositivo</h3><p>${localLocationNotice()} O texto que você digita permanece na memória da aba. Recarregar ou fechar a página descarta o rascunho. Salve o PDF ou o DOCX em uma pasta do seu dispositivo antes de sair.</p></section>
   <section class="ep-notice-section"><h3>Uso dos arquivos e dos prompts</h3><p>Esta edição funciona sem conta nem banco de dados. Os campos não são enviados à OpenAI ou a uma IA. Você decide se quer entregar um arquivo exportado ou colar um prompt em outro serviço. Nesse caso, passam a valer as regras do serviço escolhido. Confira as políticas da sua organização e evite inserir dados sensíveis, pessoais de terceiros ou protegidos por sigilo.</p></section>
   <section class="ep-notice-section"><h3>Contato</h3><p>Para falar com a Rede Conexão Inovação Pública, escreva para <a href="mailto:rede@conexaoinovacaopublica.org">rede@conexaoinovacaopublica.org</a>.</p><p class="ep-notice-date">Aviso de ${noticeDate}.</p></section>`;
 

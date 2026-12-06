@@ -12,3 +12,9 @@ export const strategies = sqliteTable("strategies", {
 }, table => [
   index("strategies_owner_updated").on(table.ownerId, table.updatedAt),
 ]);
+
+export const writeWindows = sqliteTable("write_windows", {
+  ownerId: text("owner_id").primaryKey(),
+  minute: integer("minute").notNull(),
+  writes: integer("writes").notNull(),
+}, table => [index("write_windows_minute").on(table.minute)]);

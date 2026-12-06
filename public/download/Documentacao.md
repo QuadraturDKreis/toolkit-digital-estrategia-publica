@@ -1,6 +1,6 @@
 # Toolkit Digital Estratég.IA Pública
 
-**Versão digital 1.0.3 · 5 de dezembro de 2026**
+**Versão digital 1.0.4 · 6 de dezembro de 2026**
 
 Caixa de ferramentas para construção de Estratégia de Inteligência Artificial para Organizações Públicas. Este documento permite manter, testar e continuar o projeto com acesso ao código e aos materiais. O roteiro serve tanto para uma pessoa explorando possibilidades quanto para uma equipe consolidando decisões de uma oficina.
 
@@ -63,7 +63,7 @@ O PDF e o DOCX são gerados no dispositivo a partir da mesma estrutura textual d
 | Conta | ChatGPT Sites autentica o visitante. O Google é oferecido dentro do fluxo de acesso do ChatGPT, conforme o tipo de conta. O banco D1 desta aplicação guarda a estratégia, o identificador do titular, revisão, data de alteração, versão e data da ciência. | A conta permite reabrir e excluir estratégias individualmente. Encerrar a sessão de preenchimento não apaga uma estratégia já gravada. |
 | Instalação local do ZIP | A cópia distribuída funciona por servidor HTTP local. Editor, aviso de ciência local, PDF, DOCX, fontes, prompts e formulários de canvas ficam disponíveis sem Internet. | Desligar o servidor e seguir as regras da instituição para os documentos exportados. Formulário externo e IA externa precisam de conexão. |
 
-A hospedagem da edição online é fornecida pela OpenAI e seus prestadores. O país físico dos dados deste Site não foi confirmado. O aviso informa a finalidade operacional, a possibilidade de tratamento fora do Brasil, o acesso administrativo e os registros técnicos. O nome e o e-mail recebidos na autenticação não são gravados na tabela de estratégias. Usa-se armazenamento local apenas para a preferência de tema. O navegador pode guardar na sessão um identificador de estratégia da conta para retomada e a versão de ciência para a transição de login. Esses marcadores não contêm os campos do rascunho.
+A hospedagem da edição online é fornecida pela OpenAI e seus prestadores. O país físico dos dados deste Site não foi confirmado. O aviso informa a finalidade operacional, a possibilidade de tratamento fora do Brasil, o acesso administrativo e os registros técnicos. O toolkit lê somente o identificador de autenticação. A interface recebe um pseudônimo específico do site. Usa-se armazenamento local apenas para a preferência de tema. O navegador pode guardar na sessão um identificador de estratégia da conta para retomada e a versão de ciência para a transição de login. Esses marcadores não contêm os campos do rascunho.
 
 O toolkit não possui chave nem chamadas a modelos generativos. Colar o conteúdo em uma conversa ou pedir ao ChatGPT que o recupere é uma ação distinta do preenchimento. Em contas pessoais, as conversas podem ser usadas para melhoria de modelos conforme o controle **Melhorar o modelo para todos**. Business, Enterprise e Edu não usam essas conversas dessa maneira por padrão. Para outros provedores, valem os termos do serviço escolhido. O aviso orienta evitar dados pessoais sensíveis, informações sigilosas, dados de saúde protegidos e dados de cartão. A ciência do participante não substitui base legal, autorização ou políticas da instituição. A Rede atende pelo e-mail informado nos créditos.
 
@@ -83,6 +83,14 @@ A página hospedada usa Vinext e um Worker do GPT Sites. O navegador executa mó
 | DELETE /api/strategies/{id} | Exclui estratégia após confirmação | Exige titular e revisão atual. |
 
 O salvamento automático agrupa alterações próximas, informa o estado e oferece retentativa quando falha. A API limita o título a 240 caracteres e a requisição a 512 KiB. A abertura descarta respostas antigas em caso de troca rápida entre estratégias. Respostas ilegíveis são tratadas como falha. A criação reconcilia transmissões com resultado incerto por UUID para evitar duplicatas. Ao trocar uma sessão temporária por outra estratégia ou sair da conta, a interface pede confirmação de descarte. Em caso de erro de rede ou de excedente, o conteúdo segue na aba para exportação. Em servidor fora do GPT Sites, o modo hospedado exige um gateway confiável que valide identidade. Para uso local siga o README.
+
+### Segurança e privacidade da versão 1.0.4
+
+A API exige identidade do gateway e um marcador da conta esperada pela aba em todas as operações de estratégia. A escrita exige aceite de 6 de dezembro de 2026. O acesso com conta renova a verificação ao retornar do segundo plano. A validação dos dados utiliza os descritores dos nove canvases. A migração adicional cria a tabela de contadores por minuto. A próxima tentativa válida de gravação após a virada do minuto remove registros vencidos. A parte hospedada usa restrições de script, origem e recursos no navegador.
+
+Cada conta pode guardar até 50 estratégias e iniciar até 120 gravações válidas por minuto. Estratégias existentes, a leitura, a exportação e a exclusão continuam disponíveis ao atingir um limite. A edição livre continua em memória. Dados fictícios serviram para testar a mudança de titular, as cotas, o descarte e os fluxos de criação e exportação.
+
+[Relatório técnico da versão, evidências e limites](https://github.com/QuadraturDKreis/toolkit-digital-estrategia-publica/blob/main/docs/Revisao_Seguranca_Privacidade_1.0.4.md)
 
 ## Mapa do código
 
@@ -111,7 +119,7 @@ Comandos para uma manutenção em checkout configurado:
 ```sh
 npm ci
 node scripts/create-shell.mjs
-node --test tests/model.test.mjs db/tests/strategies.test.mjs
+node --test tests/*.mjs db/tests/*.mjs
 python3 scripts/package-source.py
 npm run build
 ```
@@ -119,6 +127,8 @@ npm run build
 Na edição 1.0 foram exercitados a passagem de 0 a 100%, a renovação de nomes na origem, a exclusão com vínculo, vários OKRs no mesmo projeto, meta sem baseline, baseline zero, ficha de risco vinculada e matriz parametrizada. Foram verificados isolamento entre titulares, conflito de revisão, exclusão individual e aceite. Os nove editores e as opções de guia/prompt foram verificados. No navegador, uma sessão livre com conteúdo fictício exibiu a declaração composta, atualizou o progresso, abriu a prévia e iniciou downloads reais de PDF e DOCX. Exportações com múltiplas fichas, texto longo e acentos foram abertas e verificadas, inclusive em LibreOffice. A migração local criou a tabela e o índice. Login interativo de um participante externo real e homologação com um órgão público ficam para teste em contexto de uso.
 
 ## Histórico, decisões e backlog
+
+**1.0.4 · segurança e proteção de dados.** Corrigidas a troca de conta em abas abertas, a exposição desnecessária de dados de identidade e a validação das fichas. Introduzidos limites de uso e proteções de navegador. Atualizados o aviso de privacidade e a cadeia de compilação. O relatório técnico acompanha o código.
 
 **1.0.3 · marca completa da Rede.** A abertura usa a versão branca com o símbolo circular e o nome Conexão Inovação Pública, preservando a proporção original tanto na página publicada quanto na edição local.
 
@@ -130,6 +140,7 @@ Na edição 1.0 foram exercitados a passagem de 0 a 100%, a renovação de nomes
 
 | Prioridade de acompanhamento | Item | Critério de verificação |
 | --- | --- | --- |
+| Manutenção de segurança | Repetir a auditoria de dependências e os testes de titularidade a cada atualização | Registrar a data, as versões verificadas e os testes no relatório da entrega. |
 | Próxima homologação | Testar fluxo de login com contas pessoais externas, inclusive Google, e reabertura por outro dispositivo | Somente o titular reabre as duas estratégias criadas para teste. |
 | Próxima oficina | Observar aplicação dos pesos e das gravidades com facilitadores da Rede | Revisar exemplos nos quais o alerta não orientou claramente a decisão. |
 | Manutenção | Rever as informações de privacidade quando mudarem as condições da hospedagem ou do projeto | Publicar aviso atualizado com versão e refletir mudanças no aceite da API. |

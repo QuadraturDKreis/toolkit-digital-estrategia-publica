@@ -2,6 +2,9 @@ import { env } from "cloudflare:workers";
 import { getChatGPTUser } from "../chatgpt-auth";
 import { CONSENT_VERSION, StrategyError, type StrategyInput } from "../../db/strategies";
 
+import { accountMarker } from "./account-marker.mjs";
+import { validStrategyData } from "../../public/strategy-format.js";
+
 const maxBytes = 512 * 1024;
 
 export function json(value: unknown, status = 200) {
@@ -10,10 +13,14 @@ export function json(value: unknown, status = 200) {
   });
 }
 
-export async function withOwner(action: (db: D1Database, userId: string) => Promise<Response>) {
+export async function withOwner(request: Request, action: (db: D1Database, userId: string) => Promise<Response>) {
   try {
     const user = await getChatGPTUser();
     if (!user) return json({ error: "Entre em sua conta para acessar estratégias salvas." }, 401);
+    const expected = request.headers.get("X-Toolkit-Account");
+    if (!expected || expected !== await accountMarker(user.userId, new URL(request.url).origin)) {
+      return json({ error: "A conta desta aba mudou. Exporte o rascunho e recarregue a página para entrar novamente." }, 412);
+    }
     if (!env.DB) throw new Error("DB indisponível");
     return await action(env.DB, user.userId);
   } catch (error) {
@@ -75,7 +82,7 @@ export function strategyInput(value: Record<string, unknown>): StrategyInput {
   if (typeof value.title !== "string" || !value.title.trim() || value.title.trim().length > 240) {
     throw new StrategyError(400, "Use um título entre 1 e 240 caracteres.");
   }
-  if (!isRecord(value.data)) throw new StrategyError(400, "Informe o conteúdo da estratégia.");
+  if (!isRecord(value.data) || !validStrategyData(value.data)) throw new StrategyError(400, "O conteúdo não corresponde ao formato dos nove canvases.");
   return { title: value.title.trim(), data: value.data, consentVersion: CONSENT_VERSION };
 }
 

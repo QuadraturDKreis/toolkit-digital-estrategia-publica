@@ -9,7 +9,7 @@ import {buildReport,downloadReport} from './export.js';
 
 const main=document.querySelector('#main');
 const local=document.body.dataset.localInstall==='1';
-const consentVersion='2026-12-05';
+const consentVersion='2026-12-06';
 let data=createData(), title='Minha estratégia de IA', mode=null, user=null, strategyId=null, revision=0;
 let dirty=0, persisted=0, saveTimer, saving=null, saveError='', conflict=false;
 let sessionKnown=false, resources=[], auditPrompt='', filter=-1, severity='todas', toastTimer, accountLoad=0, accessPending=false;
@@ -41,7 +41,7 @@ function notifyChange(){
  paintStatus();
 }
 async function api(path,method='GET',body){
- const r=await fetch('/api/'+path,{method,credentials:'same-origin',cache:'no-store',headers:body?{'Content-Type':'application/json'}:{},...(body?{body:JSON.stringify(body)}:{})});
+ const r=await fetch('/api/'+path,{method,credentials:'same-origin',cache:'no-store',headers:{...(path!=='session'&&user?{'X-Toolkit-Account':user.id}:{}),...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})});
  const json=await r.json().catch(()=>null);if(!json||typeof json!=='object')throw Object.assign(new Error('O serviço retornou uma resposta incompleta. Tente novamente.'),{status:r.ok?503:r.status});if(!r.ok)throw Object.assign(new Error(json.error||'Serviço indisponível. Tente novamente.'),{status:r.status});return json;
 }
 async function getSession(){if(local){sessionKnown=true;return}try{const result=await api('session');user=result.user;sessionKnown=true}catch{sessionKnown=false}}
@@ -154,7 +154,7 @@ function accountPage(){
   if(seq!==accountLoad||!list.isConnected)return;
   list.innerHTML=strategies.length?strategies.map(s=>'<article class="strategy-row"><div><strong>'+esc(s.title)+'</strong><small>Atualizada em '+esc(dateString(s.updatedAt))+'</small></div><div class="actions"><button class="btn" data-open="'+esc(s.id)+'">Abrir</button><button class="btn danger" aria-label="Excluir '+esc(s.title)+'" data-delete="'+esc(s.id)+'" data-revision="'+Number(s.revision)+'">'+icon('Trash2',17)+'</button></div></article>').join(''):'<div class="empty">Você ainda não criou uma estratégia nesta conta.</div>';
  }catch(e){if(list.isConnected)list.innerHTML='<p role="alert">'+esc(e.message)+'</p><button class="btn" data-action="list-refresh">Tentar novamente</button>'}});
- return '<div class="stage-hero"><div><p class="eyebrow">ESPAÇO DA CONTA</p><h1 class="page-title">Minhas estratégias</h1><p class="intro">Conectado como '+esc(user.name)+'. Abra uma estratégia para continuar de onde parou.</p></div><div class="actions"><button class="btn primary" data-action="new">'+icon('Plus')+'Nova estratégia</button><button class="btn" data-action="logout">Sair</button></div></div>'+(mode==='guest'&&dirty?'<div class="info-box">Há um rascunho temporário aberto. <button class="btn" data-action="save-copy">Salvar este rascunho na conta</button></div>':'')+'<div id="account-list" aria-live="polite">Consultando suas estratégias…</div>';
+ return '<div class="stage-hero"><div><p class="eyebrow">ESPAÇO DA CONTA</p><h1 class="page-title">Minhas estratégias</h1><p class="intro">Sua conta está conectada. Abra uma estratégia para continuar de onde parou.</p></div><div class="actions"><button class="btn primary" data-action="new">'+icon('Plus')+'Nova estratégia</button><button class="btn" data-action="logout">Sair</button></div></div>'+(mode==='guest'&&dirty?'<div class="info-box">Há um rascunho temporário aberto. <button class="btn" data-action="save-copy">Salvar este rascunho na conta</button></div>':'')+'<div id="account-list" aria-live="polite">Consultando suas estratégias…</div>';
 }
 function render(){
  let [route,idText,subtab,recordId,fieldKey,rowId]=hashParts();route=route||'inicio';
@@ -207,8 +207,38 @@ document.addEventListener('click',async e=>{
  }catch(error){toast(error.message||'Não foi possível concluir. Tente novamente.')}
 });
 document.addEventListener('change',e=>{if(e.target.id==='prompt-variant')setPromptVariant(currentStage,Number(e.target.value),resources)});
+// A restored page must verify the active account before displaying an earlier draft.
+window.addEventListener('pagehide',event=>{if(event.persisted)document.documentElement.hidden=true});
+window.addEventListener('pageshow',event=>{if(event.persisted)location.reload()});
 window.addEventListener('beforeunload',e=>{if(mode==='guest'&&dirty||mode==='account'&&dirty!==persisted){e.preventDefault();e.returnValue=''}});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='account'&&dirty!==persisted)void flush()});
+// Cover the previous participant's workspace while rechecking a backgrounded account tab.
+let accountShield = null, checkingAccount = false;
+async function verifyVisibleAccount(){
+ if(!accountShield || checkingAccount || document.hidden)return;
+ checkingAccount=true;
+ try{
+  const current=await api('session');
+  if(current.user?.id!==user?.id){
+   clearWork();location.replace(location.pathname);return;
+  }
+  accountShield.remove();accountShield=null;
+ }catch{
+  accountShield.textContent='Não foi possível verificar a conta. ';
+  const retry=document.createElement('button');retry.className='btn';retry.textContent='Tentar novamente';
+  retry.onclick=verifyVisibleAccount;accountShield.append(retry);retry.focus();
+ }finally{checkingAccount=false}
+}
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden){void verifyVisibleAccount();return}
+ if(!accountAllowed())return;
+ if(!accountShield){
+  accountShield=document.createElement('dialog');accountShield.className='account-shield';
+  accountShield.setAttribute('aria-label','Verificação da conta');
+  accountShield.textContent='Verificando a conta…';accountShield.oncancel=e=>e.preventDefault();
+  document.body.append(accountShield);accountShield.showModal();
+ }
+ if(mode==='account'&&dirty!==persisted)void flush();
+});
 window.addEventListener('hashchange',()=>{if(!hashParts()[4])window.scrollTo(0,0);render()});
 async function init(){
  theme(currentTheme());

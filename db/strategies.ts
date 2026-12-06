@@ -1,4 +1,4 @@
-export const CONSENT_VERSION = "2026-12-05";
+export const CONSENT_VERSION = "2026-12-06";
 
 export interface StrategySummary {
   id: string;
@@ -24,6 +24,8 @@ export class StrategyError extends Error {
     this.status = status;
   }
 }
+
+export const MAX_STRATEGIES = 50;
 
 const projection = "id, title, revision, updated_at AS updatedAt";
 
@@ -53,13 +55,19 @@ export async function createStrategy(
   const serialized = JSON.stringify(input.data);
   const created = await db.prepare(
     `INSERT INTO strategies (id, owner_id, title, data, revision, updated_at, consent_version, consent_at)
-     VALUES (?, ?, ?, ?, 1, ?, ?, ?) ON CONFLICT(id) DO NOTHING RETURNING ${projection}`
-  ).bind(id, owner, input.title, serialized, timestamp, input.consentVersion, timestamp).first<StrategySummary>();
+     SELECT ?, ?, ?, ?, 1, ?, ?, ? WHERE
+       (SELECT COUNT(*) FROM strategies WHERE owner_id = ?) < ?
+     ON CONFLICT(id) DO NOTHING RETURNING ${projection}`
+  ).bind(id, owner, input.title, serialized, timestamp, input.consentVersion, timestamp, owner, MAX_STRATEGIES).first<StrategySummary>();
   if (created) return created;
 
   const previous = await readStored(db, owner, id);
   if (previous && previous.revision === 1 && previous.title === input.title && previous.data === serialized) {
     return { id, title: previous.title, revision: previous.revision, updatedAt: previous.updatedAt };
+  }
+  if (!previous) {
+    const count = await db.prepare("SELECT COUNT(*) AS total FROM strategies WHERE owner_id = ?").bind(owner).first<{ total: number }>();
+    if (count && count.total >= MAX_STRATEGIES) throw new StrategyError(409, "Sua conta atingiu o limite de 50 estratégias. Exporte e exclua uma delas antes de criar outra.");
   }
   throw new StrategyError(409, "Não foi possível criar outra estratégia com o mesmo identificador.");
 }
