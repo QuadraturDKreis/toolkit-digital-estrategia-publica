@@ -25,10 +25,10 @@ ROOT_FILES = {
 SOURCE_FORMATS = {
     '.cjs', '.css', '.d.ts', '.html', '.js', '.json', '.jsx', '.license', '.md',
     '.mjs', '.mts', '.pdf', '.png', '.py', '.sh', '.sql', '.svg', '.ts', '.tsx',
-    '.txt', '.webp', '.woff2', '.jpg', '.jpeg', '.ico', '.yml', '.yaml',
+    '.txt', '.mp3', '.webp', '.woff2', '.jpg', '.jpeg', '.ico', '.yml', '.yaml',
 }
 IGNORE_DIRS = {'__pycache__', 'node_modules', 'dist', 'build', 'coverage'}
-TEXT_FORMATS = SOURCE_FORMATS - {'.pdf', '.png', '.webp', '.woff2', '.jpg', '.jpeg', '.ico'}
+TEXT_FORMATS = SOURCE_FORMATS - {'.mp3', '.pdf', '.png', '.webp', '.woff2', '.jpg', '.jpeg', '.ico'}
 PROJECT_ID = re.compile(rb'appgprj_[a-fA-F0-9]{20,}')
 
 

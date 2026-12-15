@@ -1,4 +1,4 @@
-import {cards,esc,icon,stageHref,copyText} from './shared.js';
+import {meetingEnabled,cards,esc,icon,stageHref,copyText} from './shared.js';
 import {header,hero,progressPanel,catalogue,footer} from './home.js';
 import {createData,progressFor} from './model.js';
 import {askAccess,showPrivacy} from './access.js';
@@ -6,6 +6,8 @@ import {renderEditor} from './editor.js';
 import {stagePage,setPromptVariant} from './stage.js';
 import {renderIssues,renderPreview} from './reviews.js';
 import {buildReport,downloadReport} from './export.js';
+
+import {openMeeting,clearMeeting} from './governance.js';
 
 const main=document.querySelector('#main');
 const local=document.body.dataset.localInstall==='1';
@@ -55,8 +57,8 @@ async function flush(){
   catch(error){conflict=error.status===409;saveError=conflict?'Outra sessão alterou esta estratégia. Seu rascunho continua nesta aba.':('O rascunho ainda está nesta aba. '+error.message);return false}
  }return true})();paintStatus();try{return await saving}finally{saving=null;paintStatus()}
 }
-function clearWork(){++openIntent;pendingCreate=null;clearTimeout(saveTimer);data=createData();title='Minha estratégia de IA';mode=null;strategyId=null;revision=0;dirty=0;persisted=0;saveError='';conflict=false;memory.clear()}
-function applyRecord(record){if(record.data?.version!==1||!record.data?.stages)throw Error('Versão do documento incompatível.');data=record.data;title=record.title;mode='account';strategyId=record.id;revision=record.revision;dirty=0;persisted=0;conflict=false;saveError='';memory.set(strategyId)}
+function clearWork(){if(mode)clearMeeting();++openIntent;pendingCreate=null;clearTimeout(saveTimer);data=createData();title='Minha estratégia de IA';mode=null;strategyId=null;revision=0;dirty=0;persisted=0;saveError='';conflict=false;memory.clear()}
+function applyRecord(record){clearMeeting();if(record.data?.version!==1||!record.data?.stages)throw Error('Versão do documento incompatível.');data=record.data;title=record.title;mode='account';strategyId=record.id;revision=record.revision;dirty=0;persisted=0;conflict=false;saveError='';memory.set(strategyId)}
 function askTitle(initial){
  const dlg=document.createElement('dialog');dlg.className='modal-general';dlg.setAttribute('aria-labelledby','name-title');
  dlg.innerHTML='<form method="dialog"><h2 id="name-title">Nome da estratégia</h2><label>Use o nome da organização ou da unidade.<input id="new-title" required maxlength="240" autocomplete="off"></label><div class="actions"><button class="btn primary" value="ok">Confirmar</button><button type="button" class="btn" data-cancel>Cancelar</button></div></form>';document.body.append(dlg);const input=dlg.querySelector('input');input.value=initial;dlg.querySelector('[data-cancel]').onclick=()=>dlg.close();dlg.showModal();input.select();return new Promise(resolve=>dlg.onclose=()=>{const value=dlg.returnValue==='ok'?input.value.trim():null;dlg.remove();resolve(value||null)});
@@ -185,6 +187,7 @@ document.addEventListener('click',async e=>{
  if(el.dataset.open){await chooseRecord(el.dataset.open);return}
  if(el.dataset.delete){await deleteRecord(el.dataset.delete,el.dataset.revision);return}
  switch(action){
+ case 'meeting':if(meetingEnabled)openMeeting(el);break;
  case 'theme':{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('estrategia:theme',next)}catch{}theme(next);break}
  case 'start':case 'edit':await start();break;
  case 'account':await accountClick();break;

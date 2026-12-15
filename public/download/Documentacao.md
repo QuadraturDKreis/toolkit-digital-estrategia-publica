@@ -1,6 +1,6 @@
 # Toolkit Digital Estratég.IA Pública
 
-**Versão digital 1.0.4 · 6 de dezembro de 2026**
+**Versão digital 1.1.0 · 14 de dezembro de 2026**
 
 Caixa de ferramentas para construção de Estratégia de Inteligência Artificial para Organizações Públicas. Este documento permite manter, testar e continuar o projeto com acesso ao código e aos materiais. O roteiro serve tanto para uma pessoa explorando possibilidades quanto para uma equipe consolidando decisões de uma oficina.
 
@@ -14,6 +14,36 @@ Caixa de ferramentas para construção de Estratégia de Inteligência Artificia
 4. Use **Adicionar** para criar novas linhas e fichas. Em Futuros, cadastre indicadores antes ou depois de esboçar os objetivos. Ao retornar ao OKR, eles estarão disponíveis para seleção. Os links de origem nos campos ajudam a completar esses dados.
 5. Em **Pendências**, filtre por gravidade, leia a correção e use **Ir ao campo**. Em **Meu rascunho**, consulte os dados, os vínculos, as fichas, as lacunas e o progresso. O rascunho pode ser renomeado e exportado a qualquer momento, inclusive incompleto.
 6. Para uma auditoria com IA, verifique se a organização autoriza o compartilhamento, baixe PDF ou DOCX, copie o prompt, cole-o na ferramenta autorizada e anexe o arquivo. A equipe avalia os achados e decide o que corrigir. O toolkit não envia os documentos nem recebe a resposta da IA.
+
+## Reunião simulada de governança
+
+Na página inicial, escolha **Praticar uma decisão de governança**. Nos Canvases 4 (Projeto), 5 (Modelo de execução), 6 (Ciclo de vida) e 7 (Governança), o comando **Entender esta decisão** abre a mesma atividade sobre o campo de trabalho. O foco volta ao comando de origem ao fechar a janela. O rascunho continua disponível e o participante pode retomar o passo da reunião enquanto permanecer na aba.
+
+O caso fictício **Quem decide se o piloto pode avançar?** foi adaptado da seção 10.3 de *Aprender, desenvolver projetos e simular decisões*, referência educacional da Rede. A competência exercitada é sustentar a recomendação de executar, pausar ou adiar um piloto de IA com evidências sobre o serviço público e suas condições de governança.
+
+1. **Ouvir as áreas.** A equipe fictícia de Vila das Pontes só pode testar um dos dois serviços. Atendimento descreve volumes e consequências de erros, tecnologia delimita dados e capacidade, governança descreve revisão humana e condição de parada. Cada fala tem áudio em português e transcrição integral. O exemplo distingue um indicador de atividade de um indicador de resultado.
+2. **Comparar cenários.** Monte as duas propostas escolhendo objetivo, responsável, dados, risco, controle, indicador e condição de interrupção. As pistas podem ser consultadas em sequência. Os sete vínculos de cada serviço podem ser revistos individualmente.
+3. **Deliberar.** Escolha entre testar licenças em ambiente isolado, priorizar benefícios para início imediato ou adiar ambos. Registre a justificativa, quem decide sobre continuidade e as duas providências. Priorizar um serviço na agenda pública e autorizá-lo a iniciar um teste são decisões distintas.
+4. **Revisar a minuta.** O parecer indica os vínculos sustentados, as lacunas e a providência para cada serviço. Autorizar o teste isolado de licenças e adiar ambos podem ser respostas fundamentadas. Aumentar a capacidade computacional não resolve a falta de autorização, medição inicial e revisão humana em benefícios. A minuta pode ser lida, copiada ou baixada como TXT, mesmo incompleta. As referências aos canvases orientam a aplicação posterior.
+5. **Aplicar em outro caso.** Um hospital muda o formulário, os erros dobram e o limite de interrupção é atingido. Cada alternativa tem devolutiva própria e admite nova tentativa. Para aplicar a lição na organização, a equipe registra quem executa no Canvas 5, quais evidências e limites regem as fases no 6 e quem delibera no 7.
+
+### Épicos, histórias de usuário e critérios de aceite
+
+| Épico | História de usuário | Critério de aceite |
+| --- | --- | --- |
+| Orientação durante o projeto | Como pessoa que preenche o plano, quero praticar uma decisão difícil e retornar à mesma ficha. | Modal contextual, foco devolvido ao botão, conteúdo e endereço do editor preservados. |
+| Comparação de iniciativas | Como integrante da área finalística, quero distinguir volume, resultado e dano ao cidadão antes de justificar a prioridade. | Duas propostas editáveis, sete vínculos por serviço, evidência e devolutiva em cada vínculo. |
+| Responsabilidade pelo ciclo de vida | Como integrante do comitê, quero distinguir quem conduz o teste de quem autoriza a continuidade. | A regra considera justificativa, instância e providência para os dois serviços. Aceita adiamento com encaminhamentos. |
+| Facilitação e transferência | Como facilitadora, quero discutir a minuta e propor um novo caso para verificar a aplicação da regra. | Minuta legível e exportável, caso independente, retorno específico para cada alternativa e repetição livre. |
+| Acesso e privacidade | Como visitante, quero usar o caso sem cadastro e sem inserir informações institucionais. | Escolhas fechadas em memória, três arquivos de áudio locais com texto equivalente, cópia local utilizável sem serviços externos. |
+
+### Implementação, privacidade e continuidade
+
+O catálogo, os relatos, as alternativas e a função pura de avaliação estão em `public/governance-case.js`. A janela, a navegação, a retomada em memória e a minuta estão em `public/governance.js`. Os três MP3 em `public/material/reuniao/` foram preparados antes da publicação com a voz pt_BR-faber-medium do Piper (base de voz indicada como CC0 na ficha do modelo). O texto do caso é a fonte editorial da transcrição. Nenhuma voz, microfone, transcrição ou chamada de IA é acionada para interpretar as respostas.
+
+A atividade usa apenas alternativas fictícias. O servidor entrega os arquivos estáticos. A aplicação não grava as escolhas, tentativas ou justificativas em conta, armazenamento do navegador, analytics ou banco. A retomada vale na aba atual. Recarregar, fechar ou encerrar o preenchimento descarta o exercício. Uma minuta exportada fica no dispositivo. Não há migração de dados, certificação, nota individual ou alteração no percentual de conclusão da estratégia.
+
+Para desativar as entradas em uma instalação própria, altere `meetingEnabled` em `public/shared.js`, gere novamente a página inicial, o pacote e o build. A aplicação de estratégia usa o mesmo contrato de dados v1. O arquivo `tests/governance.test.mjs` cobre os caminhos de decisão, os vínculos incorretos e ausentes e a minuta parcial. Na manutenção do conteúdo, revise os relatos, a transcrição e o MP3 juntos, confira os números e valide o parecer antes de republicar.
 
 ## Origem, escopo e autoria
 
@@ -126,7 +156,13 @@ npm run build
 
 Na edição 1.0 foram exercitados a passagem de 0 a 100%, a renovação de nomes na origem, a exclusão com vínculo, vários OKRs no mesmo projeto, meta sem baseline, baseline zero, ficha de risco vinculada e matriz parametrizada. Foram verificados isolamento entre titulares, conflito de revisão, exclusão individual e aceite. Os nove editores e as opções de guia/prompt foram verificados. No navegador, uma sessão livre com conteúdo fictício exibiu a declaração composta, atualizou o progresso, abriu a prévia e iniciou downloads reais de PDF e DOCX. Exportações com múltiplas fichas, texto longo e acentos foram abertas e verificadas, inclusive em LibreOffice. A migração local criou a tabela e o índice. Login interativo de um participante externo real e homologação com um órgão público ficam para teste em contexto de uso.
 
+### Verificação da edição 1.1.0
+
+Passaram 17 testes de regras, persistência, titularidade e segurança, incluindo quatro testes da reunião. A checagem TypeScript passou. Em Chromium, a cópia local abriu a reunião, carregou o áudio, comparou as propostas, aceitou o adiamento fundamentado, exportou o TXT e permitiu refazer a aplicação em outro caso. Foram verificados os quatro pontos de entrada, o retorno do foco por Escape, a conservação de um campo já editado no Canvas 5, o progresso inicial de 0% após praticar e a apresentação em tela de 375 px com alternância de tema. O exercício local não fez requisições de API. Estes ensaios cobrem o funcionamento; a validação da aprendizagem com participantes permanece no backlog.
+
 ## Histórico, decisões e backlog
+
+**1.1.0 · reunião simulada de governança.** A atividade opcional acrescenta relatos em áudio e texto, comparação de dois pilotos, deliberação por evidências, minuta e aplicação em outro caso. A entrega inclui as regras locais, arquivos de áudio e testes na distribuição pública.
 
 **1.0.4 · segurança e proteção de dados.** Corrigidas a troca de conta em abas abertas, a exposição desnecessária de dados de identidade e a validação das fichas. Introduzidos limites de uso e proteções de navegador. Atualizados o aviso de privacidade e a cadeia de compilação. O relatório técnico acompanha o código.
 
@@ -142,6 +178,7 @@ Na edição 1.0 foram exercitados a passagem de 0 a 100%, a renovação de nomes
 | --- | --- | --- |
 | Manutenção de segurança | Repetir a auditoria de dependências e os testes de titularidade a cada atualização | Registrar a data, as versões verificadas e os testes no relatório da entrega. |
 | Próxima homologação | Testar fluxo de login com contas pessoais externas, inclusive Google, e reabertura por outro dispositivo | Somente o titular reabre as duas estratégias criadas para teste. |
+| Homologação pedagógica | Observar em oficina se as pessoas conseguem explicar quem executa o piloto e quem autoriza retomá-lo | Usar um novo cenário e recolher comentários voluntários. Não há telemetria individual na ferramenta. |
 | Próxima oficina | Observar aplicação dos pesos e das gravidades com facilitadores da Rede | Revisar exemplos nos quais o alerta não orientou claramente a decisão. |
 | Manutenção | Rever as informações de privacidade quando mudarem as condições da hospedagem ou do projeto | Publicar aviso atualizado com versão e refletir mudanças no aceite da API. |
 | Manutenção | Sincronizar cada versão também no GitHub do autor | A cópia pública e o ZIP devem corresponder à mesma versão documentada. |

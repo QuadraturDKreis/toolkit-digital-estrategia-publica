@@ -1,4 +1,4 @@
-import {cards, groups, esc, icon, pad, stageHref, statusLabel} from './shared.js';
+import {meetingEnabled,cards, groups, esc, icon, pad, stageHref, statusLabel} from './shared.js';
 
 const tabs = [
   ['sobre', 'Sobre a etapa', 'Info'],
@@ -134,7 +134,7 @@ export function stagePage({id, tab = 'sobre', resources, progress, started, mode
     '</nav><nav class="tabs" aria-label="Recursos da etapa">' +
     tabs.map(([key, title, symbol]) => '<a href="' + stageHref(id, key) + '"' +
       (key === tab ? ' aria-current="page"' : '') + '>' + icon(symbol, 16) + esc(title) + '</a>').join('') +
-    '</nav>' + content(r, started, mode) + browseStages(id);
+    '</nav>' + (meetingEnabled && [4,5,6,7].includes(id) ? '<section class="meeting-entry"><div><strong>Quem decide se o piloto pode avançar?</strong><p>Compare dois serviços em uma reunião simulada de governança.</p></div><button type="button" class="btn" data-action="meeting">Entender esta decisão</button></section>' : '') + content(r, started, mode) + browseStages(id);
 }
 
 export function setPromptVariant(id, index, resources) {

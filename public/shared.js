@@ -1,3 +1,4 @@
+export const meetingEnabled = true;
 export const repositoryLink = '<a href="https://github.com/QuadraturDKreis/toolkit-digital-estrategia-publica" target="_blank" rel="noopener noreferrer">Ver repositório no GitHub</a>';
 export const groups = ['Direção estratégica','Implementação','Governança e riscos'];
 export const cards = [
