@@ -1,7 +1,7 @@
 import {repositoryLink} from './shared.js';
 
 const toolkitForm = 'https://form.typeform.com/to/ff8xbp1p';
-const noticeDate = '6 de dezembro de 2026';
+const noticeDate = '14 de dezembro de 2026';
 const offlineLinks = `
   <ul class="ep-offline-links">
     <li><a href="/material/canvases.pdf" download>Baixar os canvas em PDF</a></li>
@@ -11,6 +11,9 @@ const offlineLinks = `
   </ul>`;
 
 const notice = `
+  <section class="ep-notice-section"><h3>Aprendizagem, histórico e oficinas</h3>
+  <p>O caderno, as decisões, o tempo ativo e as cópias do plano ficam na memória da aba até você escolher salvar o caderno na conta. O banco D1 do Site guarda esses registros até a exclusão pelo usuário. Excluir uma estratégia não remove cópias no caderno ou em salas. Use os controles próprios de exclusão.</p>
+  <p>Uma oficina registra título, participantes por identificador derivado, apelidos, propostas, votos e decisões. O facilitador controla o acesso e pode excluir a sala. A aprovação libera a estratégia coletiva aos integrantes. Propostas individuais ficam ocultas dos demais até a revelação. As contribuições enviadas podem permanecer após sair da equipe. A consulta de certificado, quando habilitada, torna públicos nome, tempo, código e data após autorização específica.</p></section>
   <section class="ep-notice-section">
     <h3>Acesso sem login</h3>
     <p>O texto dos canvas fica somente na memória desta aba. Recarregar a página, fechar a aba ou sair do preenchimento encerra o rascunho temporário. Exporte uma cópia antes de sair. O aplicativo não envia os campos desse modo ao banco do Site.</p>

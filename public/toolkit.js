@@ -9,9 +9,20 @@ import {buildReport,downloadReport} from './export.js';
 
 import {openMeeting,clearMeeting} from './governance.js';
 
+import {openStudio, resetStudio} from './studio.js';
+import {example} from './portfolio.js';
+const examplePlan=example();
+function studio(start,stage,code){
+ const original=data;
+ openStudio({data,title,local,started:!!mode,id:strategyId||'local',account:accountAllowed(),example:examplePlan,
+ call:body=>api('workspace','POST',{...body,consentVersion}),
+ login:accountClick,
+ replace:next=>{if(!mode||original!==data)throw Error('Confira a estratégia ativa.');data=next;notifyChange();render()}
+ },start,stage,code)
+}
 const main=document.querySelector('#main');
 const local=document.body.dataset.localInstall==='1';
-const consentVersion='2026-12-06';
+const consentVersion='2026-12-14';
 let data=createData(), title='Minha estratégia de IA', mode=null, user=null, strategyId=null, revision=0;
 let dirty=0, persisted=0, saveTimer, saving=null, saveError='', conflict=false;
 let sessionKnown=false, resources=[], auditPrompt='', filter=-1, severity='todas', toastTimer, accountLoad=0, accessPending=false;
@@ -57,7 +68,7 @@ async function flush(){
   catch(error){conflict=error.status===409;saveError=conflict?'Outra sessão alterou esta estratégia. Seu rascunho continua nesta aba.':('O rascunho ainda está nesta aba. '+error.message);return false}
  }return true})();paintStatus();try{return await saving}finally{saving=null;paintStatus()}
 }
-function clearWork(){if(mode)clearMeeting();++openIntent;pendingCreate=null;clearTimeout(saveTimer);data=createData();title='Minha estratégia de IA';mode=null;strategyId=null;revision=0;dirty=0;persisted=0;saveError='';conflict=false;memory.clear()}
+function clearWork(){if(mode||accountAllowed()){clearMeeting();resetStudio()}++openIntent;pendingCreate=null;clearTimeout(saveTimer);data=createData();title='Minha estratégia de IA';mode=null;strategyId=null;revision=0;dirty=0;persisted=0;saveError='';conflict=false;memory.clear()}
 function applyRecord(record){clearMeeting();if(record.data?.version!==1||!record.data?.stages)throw Error('Versão do documento incompatível.');data=record.data;title=record.title;mode='account';strategyId=record.id;revision=record.revision;dirty=0;persisted=0;conflict=false;saveError='';memory.set(strategyId)}
 function askTitle(initial){
  const dlg=document.createElement('dialog');dlg.className='modal-general';dlg.setAttribute('aria-labelledby','name-title');
@@ -170,8 +181,11 @@ function render(){
  else if(route==='rascunho'){
   html=mode?'<div class="actions" style="margin-bottom:16px"><button class="btn" data-action="end-session">Encerrar preenchimento</button><button class="btn" data-action="rename">'+icon('Pencil',16)+'Renomear estratégia</button><span data-save-status class="save-status"></span></div>'+renderPreview({title,data,auditPrompt}):idleEntry('rascunho');
  }else if(route==='conta')html=accountPage();
+ else if(route==='verificar')html=hero(!!mode);
  else if(route==='etapas')html=catalogue(filter,p,true);
  else {route='inicio';html=hero(!!mode)+progressPanel(p,!!mode,title)+catalogue(filter,p)}
+ if(['etapa','rascunho','pendencias','conta','etapas'].includes(route))html='<nav class="paths compact" aria-label="Ferramentas da estratégia">'+[['help','Assistente'],['learn','Aprender'],['map','Mapa e qualidade'],['notes','Caderno'],['history','Versões'],['rooms','Oficinas']].map(([key,label])=>'<button data-lab="'+key+'">'+label+'</button>').join('')+'</nav>'+html;
+ if(route==='verificar')queueMicrotask(()=>studio('badge',null,idText));
  main.innerHTML='<div id="save-alert" class="save-alert" role="alert" hidden></div>'+html;
  document.querySelectorAll('[data-nav]').forEach(a=>{let hit=a.dataset.nav===(route==='etapa'?'etapas':route);a.classList.toggle('active',hit);if(hit)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  const editor=document.querySelector('#editor');
@@ -181,6 +195,7 @@ function render(){
 document.addEventListener('click',async e=>{
  const el=e.target.closest('button,a');if(!el)return;
  const action=el.dataset.action;try{
+ if(el.dataset.lab){studio(el.dataset.lab,pageName()==='etapa'?currentStage:null);return}
  if(el.matches('.skip')){e.preventDefault();main.focus();return}
  if('filter'in el.dataset){filter=Number(el.dataset.filter);render();document.querySelector('[data-filter="'+filter+'"]')?.focus({preventScroll:true});return}
  if(el.dataset.severity){severity=el.dataset.severity;render();document.querySelector('[data-severity="'+severity+'"]')?.focus({preventScroll:true});return}

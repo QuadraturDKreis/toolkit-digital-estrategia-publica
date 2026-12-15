@@ -18,3 +18,11 @@ export const writeWindows = sqliteTable("write_windows", {
   minute: integer("minute").notNull(),
   writes: integer("writes").notNull(),
 }, table => [index("write_windows_minute").on(table.minute)]);
+
+export const workspaces = sqliteTable("workspaces", {
+  id: text("id").primaryKey(),
+  owner: text("owner").notNull(),
+  kind: text("kind").notNull(),
+  content: text("content").notNull(),
+  revision: integer("revision").notNull(),
+}, table => [index("workspace_owner").on(table.owner, table.kind)]);

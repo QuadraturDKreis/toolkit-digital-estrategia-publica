@@ -1,6 +1,6 @@
 # Toolkit Digital Estratég.IA Pública
 
-**Versão digital 1.1.0 · 14 de dezembro de 2026**
+**Versão digital 3.0.0 · 14 de dezembro de 2026**
 
 Caixa de ferramentas para construção de Estratégia de Inteligência Artificial para Organizações Públicas. Este documento permite manter, testar e continuar o projeto com acesso ao código e aos materiais. O roteiro serve tanto para uma pessoa explorando possibilidades quanto para uma equipe consolidando decisões de uma oficina.
 
@@ -14,6 +14,94 @@ Caixa de ferramentas para construção de Estratégia de Inteligência Artificia
 4. Use **Adicionar** para criar novas linhas e fichas. Em Futuros, cadastre indicadores antes ou depois de esboçar os objetivos. Ao retornar ao OKR, eles estarão disponíveis para seleção. Os links de origem nos campos ajudam a completar esses dados.
 5. Em **Pendências**, filtre por gravidade, leia a correção e use **Ir ao campo**. Em **Meu rascunho**, consulte os dados, os vínculos, as fichas, as lacunas e o progresso. O rascunho pode ser renomeado e exportado a qualquer momento, inclusive incompleto.
 6. Para uma auditoria com IA, verifique se a organização autoriza o compartilhamento, baixe PDF ou DOCX, copie o prompt, cole-o na ferramenta autorizada e anexe o arquivo. A equipe avalia os achados e decide o que corrigir. O toolkit não envia os documentos nem recebe a resposta da IA.
+
+## Versão 3.0.0 · guia de aprendizagem e gestão
+
+Esta edição reúne em uma publicação as melhorias planejadas para 1.2, 1.3, 2.0 e 3.0. A referência editorial é *Aprender, desenvolver projetos e simular decisões*, da Rede Conexão Inovação Pública, com destaque para as seções 2, 4, 6, 7, 8, 9, 10.3 e 12. As funções são independentes. O preenchimento mantém ordem livre, os nove canvases e a exportação parcial.
+
+### Entradas e roteiro de uso
+
+- **Começar estratégia** abre o aviso de dados e o editor. A barra das etapas reúne Assistente, Aprender, Mapa e qualidade, Caderno, Versões e Oficinas. Fechar a janela devolve o participante à tarefa.
+- **Aprender sobre IA** abre o seletor de aulas por canvas. Leia ou ouça o texto, pratique e escolha uma justificativa. A busca do Assistente consulta o glossário e as descrições dos campos da etapa. O tutorial explica a ordem sugerida.
+- **Explorar exemplo** mostra uma referência fictícia. A cópia de prática usa o editor e sua própria estrutura de IDs. O mapa reflete as edições da cópia enquanto ela estiver ativa. Descarte a prática para voltar ao mapa do projeto. A cópia fica na memória da aba.
+- **Simular a gestão** inicia um exercício de oito ciclos com projeto de referência selecionável. O simulador oferece um projeto fictício quando a pessoa ainda não iniciou sua estratégia.
+- **Oficinas** usa a conta do Sites para reunir uma equipe a partir de um convite. A reunião simulada de governança continua acessível por conta própria e nos canvases 4 a 7.
+
+### Épicos e histórias de usuário
+
+| Épico | História de usuário | Requisito funcional e aceite |
+| --- | --- | --- |
+| Estudo | Como iniciante, quero descobrir o que decidir em cada etapa. | RF01. Nove unidades com voz em português, texto integral, pistas, resolução e exercício com justificativa. |
+| Aplicação | Como participante, quero demonstrar a habilidade em outra situação. | RF02. O contexto muda após a prática. A resolução revelada exige outra tentativa em um contexto alternativo para o emblema. |
+| Exemplo | Como analista, quero experimentar alterações sem perder meu trabalho. | RF03. A referência completa usa os nove canvases, um OKR, um projeto e duas fichas de risco. A edição ocorre em cópia. |
+| Apoio | Como autora de um plano, quero pesquisar termos e entender erros. | RF04. Busca por campo e conceito, comparação de exemplos, consequência metodológica e atalho da pendência. |
+| Avaliação | Como gestora, quero localizar lacunas e entender os vínculos. | RF05. Percursos navegáveis, lista de relações por registro, sete dimensões e acesso ao ponto de correção. |
+| Continuidade | Como participante, quero recuperar notas e versões. | RF06. Favoritos, anotações, memória das tentativas, exportação com ou sem notas, comparação de campos e recuperação confirmada. |
+| Simulação | Como dirigente, quero testar decisões sob restrições. | RF07. Oito eventos, confiança, previsão, justificativa, comparação contrafactual e relatório em TXT. |
+| Oficina | Como facilitador, quero comparar propostas independentes e deliberar. | RF08. Autorização de integrantes, contribuições ocultas, revelação, voto por pessoa e consolidação por canvas com autoria. |
+| Reconhecimento | Como estudante, quero consultar as evidências do percurso. | RF09. Emblemas, tempo ativo e retorno a cada unidade. Emissão pública condicionada à validação da política. |
+| Privacidade | Como titular, quero controlar o que salvo e compartilho. | RF10. Caderno privado separado da estratégia e da sala, confirmação da cópia, saída, revogação de acesso e exclusões independentes. |
+
+### Conteúdo e critérios pedagógicos
+
+| Aula | Decisão | Caso de aplicação |
+| --- | --- | --- |
+| Propósito e visão | Distinguir entrega tecnológica de mudança para o cidadão | Biblioteca itinerante |
+| Futuros | Selecionar medida que discrimine cenários | Coleta de resíduos |
+| OKRs | Vincular referência, meta e prazo | Fila de consultas |
+| Projeto | Testar a contribuição da iniciativa | Erro de cadastro |
+| Execução | Distribuir trabalho conforme a capacidade | Polos regionais |
+| Ciclo de vida | Aplicar condição de parada | Agendamento |
+| Governança | Documentar competência e decisão | Arquivo público |
+| Matriz de riscos | Considerar probabilidade e dano | Transporte adaptado |
+| Gerenciamento de riscos | Planejar prevenção e mitigação | Inscrição escolar |
+
+Os nove roteiros de áudio usam o texto editorial das aulas, sintetizado previamente com Piper pt_BR-faber-medium. Os arquivos estão em `public/material/aulas/`. O banco traz nove exercícios guiados e dezoito situações de aplicação e recuperação. A composição local alterna os contextos e a ordem de respostas e motivos. Após duas tentativas com erro, a interface sugere comparar os exemplos. Os textos livres ficam disponíveis para reflexão e revisão humana. O tempo conta segundos com a aula visível e interação no último minuto. Esse contador pode subestimar períodos longos de leitura. A pessoa pode voltar à aula sem perder emblemas.
+
+### Mapa, diagnóstico e histórico
+
+A visão geral apresenta percentuais por etapa. Os percursos representam a sequência de revisão. A lista de registros resolve referências por identificador e permite abrir campos específicos. Completude considera o conjunto das pendências. Coerência filtra as etapas 1 a 4, mensurabilidade 2 e 3, viabilidade 4 e 5, governança 6 e 7 e riscos 8 e 9. Rastreabilidade procura os campos de referência e grupos relacionados nas etapas 2, 3, 4 e 9. Uma ocorrência pode aparecer em várias dimensões. A ausência de alertas significa que as regras estruturais passaram. A equipe deve avaliar a qualidade do texto, a legitimidade das premissas e a suficiência das medidas.
+
+Em **Versões**, use **Registrar versão** antes de uma alteração importante. A comparação mostra valores anteriores e atuais, inclusive valores derivados. A recuperação substitui o conteúdo dos nove canvases após confirmação e guarda a versão de partida no caderno da aba. As versões manuais são independentes do salvamento automático do plano. Em uma conta, use **Salvar caderno na conta** antes de sair e **Reabrir caderno** para retomar. O memorial TXT inclui decisões e simulação. Notas entram apenas na opção correspondente. O limite de 512 KiB por envio inclui as versões guardadas. Em caso de excesso, exporte o necessário e reduza o histórico. O caderno inteiro é salvo com revisão condicional.
+
+### Simulação e interpretação
+
+Cada rodada usa orçamento inicial de 100 pontos, alcance zero e exposição a risco de 30 pontos. A meta didática é alcançar ao menos 50 com risco de até 30. O contexto recupera o projeto e os objetivos de referência. Os efeitos das decisões são coeficientes fictícios fixados em `public/portfolio.js`. Não estimam o desempenho real da organização. Os eventos são corte de orçamento, troca de dirigente, indisponibilidade técnica, erros concentrados em um grupo, incidente de dados, desvio da meta, demanda do controle e nova tecnologia. A pessoa escolhe uma ação, confiança, sinal esperado e justificativa. Alcance e risco têm limites de 0 a 100. Ações sem orçamento são sinalizadas. A retrospectiva troca uma decisão, conserva a ordem dos eventos e as demais escolhas e mostra as duas trajetórias. O relatório preserva as justificativas originais. O avanço é manual.
+
+### Oficina e permissões
+
+O facilitador abre uma estratégia ou uma cópia em branco, cria a sala e encaminha seu código pelo canal institucional. Quem recebe o convite entra com conta, informa um apelido e solicita acesso. O facilitador autoriza leitura ou edição. O código sozinho permite solicitar participação. Os dados da sala ficam disponíveis depois da aprovação. A equipe pode trabalhar simultaneamente ou em horários diferentes.
+
+1. Em contribuição individual, cada editor abre um canvas da cópia coletiva, propõe ajustes e explica a razão. Apenas quem enviou vê a proposta antes da revelação.
+2. O facilitador revela as contribuições e abre a votação. Cada integrante com edição pode alterar o próprio voto. A votação é consultiva. A equipe pode comparar valores e discutir as consequências de cada alternativa.
+3. O facilitador encerra a votação, compara os valores e confirma a substituição de um canvas inteiro. Propostas concorrentes permanecem disponíveis até a próxima rodada. Uma nova rodada limpa propostas e votos, conservando o plano e o histórico das decisões consolidadas.
+4. A equipe pode comparar a cópia consolidada com o plano individual antes de importá-la. A ação registra a versão anterior no caderno. Participantes podem sair e o facilitador pode remover acessos ou excluir a sala.
+
+O servidor confere o papel, a fase e a revisão em cada operação. A interface consulta alterações em intervalos de 15 segundos enquanto a janela está ativa. Em caso de conflito, atualize a sala, confira a fase e reenvie a proposta se a coleta continuar aberta. A consolidação acontece por propostas de canvas, sem fusão automática de edições de texto. A conta pode criar até vinte salas com até sessenta integrantes por sala, incluindo pedidos pendentes. O conteúdo de uma rodada está limitado a 1.500.000 bytes por sala e cada envio respeita 512 KiB.
+
+### Reconhecimento e emissão
+
+A política IA-3.0 exige acerto de decisão e justificativa nas nove aplicações. A emissão oficial está desabilitada em `db/workspace.js` até validação pedagógica pela Rede. A implementação prevê registro individual mediante autorização, validação das escolhas estruturadas, código único, QR local, consulta, impressão, segunda via, revogação e link do LinkedIn. A revogação remove o registro da consulta. Os exercícios e o tempo ativo têm origem no cliente. Antes da emissão oficial, homologar a rubrica, a declaração, a carga horária e as garantias de autoria. Os emblemas já servem para acompanhamento formativo.
+
+### Arquitetura, dados e requisitos não funcionais
+
+- **Compatibilidade.** Estratégias v1, IDs, operações de conta, modelos de relatório e vínculos continuam válidos. A migração aditiva `0002_aprendizagem.sql` cria a tabela `workspaces`. As instalações próprias aplicam as migrações em ordem.
+- **Privacidade.** O caderno privado, as salas e os registros de certificação têm ciclos de vida separados. Excluir a estratégia não apaga cópias compartilhadas ou versões do caderno. O uso online exige novo aceite para o preenchimento. A prática com alternativas fictícias é livre. Notas e simulações permanecem na aba até gravação expressa. Fechar ou recarregar descarta o que estiver apenas em memória.
+- **Segurança.** POST /api/workspace usa autenticação, marcador de conta, verificação de origem, aviso vigente, limite de corpo, controle de gravações e consultas parametrizadas. O servidor usa um identificador derivado da conta. As ações incluem leitura e gravação do caderno, criação, entrada, aprovação, propostas, votação, consolidação e exclusão. GET /api/certificate exige um código de consulta e responde sem cache. O pacote público contém esquema, código, arquivos didáticos e documentação.
+- **Acessibilidade e operação.** Os controles usam texto, elementos nativos e temas do produto. Os áudios têm transcrição equivalente. A instalação local fornece editor, trilha, exercício, exemplo, mapa e simulação. Conta, oficinas e registro público precisam da versão hospedada. As regras funcionam sem inferência de IA.
+- **Manutenção.** `public/studio.js` controla a interface, `public/lessons.js` guarda o conteúdo, `public/portfolio.js` define exemplo, diagnóstico, diferenças e simulação. `db/workspace.js` aplica as regras de compartilhamento e emissão. A biblioteca local qrcode-generator 2.0.4 tem aviso MIT em `public/vendor/NOTICES.txt`.
+
+### Verificação e backlog da versão 3.0.0
+
+Foram executados 22 testes automatizados de modelo, segurança, titularidade, controles de gravação, oficinas, revisão, exclusão, simulação e certificação. O ensaio de emissão ativa a política somente em memória, em banco SQLite de teste. A checagem TypeScript foi executada. No Chromium local, foram percorridas as nove aulas e aplicações, seleção de emblemas, anotações, exemplo, oito decisões simuladas, comparação de trajetórias e restauração de versão. A janela foi verificada com 375 pixels. Em duas sessões simuladas de navegador com SQLite local foram exercitados o pedido de acesso, a aprovação, o envio oculto, a votação, a consolidação e o isolamento do caderno.
+
+| Prioridade | Trabalho de continuidade | Aceite |
+| --- | --- | --- |
+| Antes da emissão | Validar com a Rede a rubrica, identidade, carga horária, texto, privacidade e elegibilidade | Aprovação registrada e ensaio de emissão, segunda via e revogação em ambiente autorizado. |
+| Homologação | Repetir a oficina com contas reais em dispositivos diferentes e revisar os áudios com participantes | Acesso limitado aos papéis concedidos e compreensão das alternativas por leitura e escuta. |
+| Próxima oficina | Observar compreensão do mapa e revisão de vínculos | Registrar onde uma mudança de indicador exige explicação adicional. |
+| Evolução | Avaliar histórico incremental em cadernos grandes e novas variantes de exercício | Medir a necessidade em oficinas e preservar os registros anteriores. |
+
 
 ## Reunião simulada de governança
 
@@ -101,7 +189,7 @@ O toolkit não possui chave nem chamadas a modelos generativos. Colar o conteúd
 
 ## Arquitetura e contrato
 
-A página hospedada usa Vinext e um Worker do GPT Sites. O navegador executa módulos JavaScript locais para a experiência interativa. O servidor só participa da autenticação e da persistência na modalidade com conta. Nenhuma integração a aplicativos de visitantes é necessária. O sistema identifica um registro por UUID. Links apontam para IDs, não para os textos que podem ser renomeados. A estratégia persistida contém `version: 1` e a coleção `stages` com listas de fichas dos nove canvases. Grupos repetíveis dentro das fichas também têm IDs. Ao excluir uma origem, referências pendentes continuam detectáveis e podem ser corrigidas.
+A página hospedada usa Vinext e um Worker do GPT Sites. O navegador executa módulos JavaScript locais para a experiência interativa. O servidor participa da autenticação, da persistência, da colaboração e da consulta de certificados. Nenhuma integração a aplicativos de visitantes é necessária. O sistema identifica um registro por UUID. Links apontam para IDs, não para os textos que podem ser renomeados. A estratégia persistida contém `version: 1` e a coleção `stages` com listas de fichas dos nove canvases. Grupos repetíveis dentro das fichas também têm IDs. Ao excluir uma origem, referências pendentes continuam detectáveis e podem ser corrigidas.
 
 | Método e rota | Função | Garantias |
 | --- | --- | --- |
@@ -116,7 +204,7 @@ O salvamento automático agrupa alterações próximas, informa o estado e ofere
 
 ### Segurança e privacidade da versão 1.0.4
 
-A API exige identidade do gateway e um marcador da conta esperada pela aba em todas as operações de estratégia. A escrita exige aceite de 6 de dezembro de 2026. O acesso com conta renova a verificação ao retornar do segundo plano. A validação dos dados utiliza os descritores dos nove canvases. A migração adicional cria a tabela de contadores por minuto. A próxima tentativa válida de gravação após a virada do minuto remove registros vencidos. A parte hospedada usa restrições de script, origem e recursos no navegador.
+A API exige identidade do gateway e um marcador da conta esperada pela aba em todas as operações de estratégia. A escrita exige aceite da versão do aviso de 14 de dezembro de 2026. O acesso com conta renova a verificação ao retornar do segundo plano. A validação dos dados utiliza os descritores dos nove canvases. A migração adicional cria a tabela de contadores por minuto. A próxima tentativa válida de gravação após a virada do minuto remove registros vencidos. A parte hospedada usa restrições de script, origem e recursos no navegador.
 
 Cada conta pode guardar até 50 estratégias e iniciar até 120 gravações válidas por minuto. Estratégias existentes, a leitura, a exportação e a exclusão continuam disponíveis ao atingir um limite. A edição livre continua em memória. Dados fictícios serviram para testar a mudança de titular, as cotas, o descarte e os fluxos de criação e exportação.
 
@@ -161,6 +249,8 @@ Na edição 1.0 foram exercitados a passagem de 0 a 100%, a renovação de nomes
 Passaram 17 testes de regras, persistência, titularidade e segurança, incluindo quatro testes da reunião. A checagem TypeScript passou. Em Chromium, a cópia local abriu a reunião, carregou o áudio, comparou as propostas, aceitou o adiamento fundamentado, exportou o TXT e permitiu refazer a aplicação em outro caso. Foram verificados os quatro pontos de entrada, o retorno do foco por Escape, a conservação de um campo já editado no Canvas 5, o progresso inicial de 0% após praticar e a apresentação em tela de 375 px com alternância de tema. O exercício local não fez requisições de API. Estes ensaios cobrem o funcionamento; a validação da aprendizagem com participantes permanece no backlog.
 
 ## Histórico, decisões e backlog
+
+**3.0.0 · estratégia, formação e oficinas.** Integra o caso de referência, a trilha de nove aulas, o assistente, o mapa de vínculos, o caderno, a recuperação de versões, o simulador, as salas e a infraestrutura de certificação em validação. Nova tabela e novo aviso de privacidade.
 
 **1.1.0 · reunião simulada de governança.** A atividade opcional acrescenta relatos em áudio e texto, comparação de dois pilotos, deliberação por evidências, minuta e aplicação em outro caso. A entrega inclui as regras locais, arquivos de áudio e testes na distribuição pública.
 

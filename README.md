@@ -2,6 +2,8 @@
 
 Caixa de ferramentas para construção de Estratégia de Inteligência Artificial para Organizações Públicas. O toolkit reúne nove etapas com canvas, orientações para facilitação, prompts copiáveis e um editor para montar a estratégia. Os vínculos, o progresso e as verificações de pendências são calculados por código no navegador. Os participantes podem gerar arquivos PDF e DOCX sem usar uma API de IA.
 
+A versão 3.0.0 inclui trilha de nove aulas com áudio, exemplo completo de Vila das Pontes, simulador, caderno, versões, mapa e oficinas com conta. A emissão de certificados aguarda homologação da Rede. [Manual e critérios da versão](docs/versoes/3.0.0.md).
+
 A página inicial também oferece a reunião simulada **Quem decide se o piloto pode avançar?**. A atividade usa três relatos em áudio e texto, dois cenários de triagem e uma minuta exportável. Nos Canvases 4 a 7, escolha **Entender esta decisão** para praticar durante o trabalho.
 
 ## Usar a cópia em seu computador

@@ -1,4 +1,4 @@
-export const CONSENT_VERSION = "2026-12-06";
+export const CONSENT_VERSION = "2026-12-14";
 
 export interface StrategySummary {
   id: string;
